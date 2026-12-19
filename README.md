@@ -74,3 +74,20 @@ From our weeks: server-side allowlist validation (`re.fullmatch`), parameterized
 debug off with one error page and safe logging, secrets in `.env`, dosage notes encrypted with
 Fernet, passwords hashed with salted scrypt, a secure session cookie and logout, and each user
 sees only their own data.
+
+New concepts (each has a switch in `.env`, `1` = ON, `0` = OFF, restart after changing):
+
+| Switch | New concept | Attack demo |
+|---|---|---|
+| `CSRF_ON` | CSRF token on every form (Flask-WTF) | `attack/csrf_attack.html` |
+| `RATE_LIMIT_ON` | 5 login tries a minute (Flask-Limiter) | `attack/brute_force.py` |
+| `RBAC_ON` | admin vs user roles | log in as sara, open `/admin/medicines` |
+
+### CSRF demo
+1. Log in as sara at http://localhost:5000.
+2. Second terminal: `cd attack` then `python -m http.server 8000`
+3. Open http://localhost:8000/csrf_attack.html in the same browser.
+   OFF: sara's 08:00 reminder disappears. ON: Error 400, nothing deleted.
+
+### Brute-force demo
+`python attack/brute_force.py`. OFF: it finds sara's password. ON: 429 after 5 tries.
