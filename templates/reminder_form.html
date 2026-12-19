@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block title %} - {{ title }}{% endblock %}
+{% block content %}
+<section class="card narrow fade-up">
+  <div class="card-head">
+    <span class="head-icon">{{ icon("pill", 22) }}</span>
+    <div><h1>{{ title }}</h1><p class="muted">Only you will see this reminder.</p></div>
+  </div>
+  {% if error %}<p class="error">{{ icon("alert") }} {{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Medicine <small>pick from the list or type your own</small>
+      <input name="medicine" list="medicine-list" required maxlength="40" autocomplete="off"
+             placeholder="e.g. Vitamin D 1000" value="{{ current.medicine if current else '' }}"></label>
+    <datalist id="medicine-list">
+      {% for m in medicines %}<option value="{{ m.name }}">{% endfor %}
+    </datalist>
+    <div class="two">
+      <label>{{ icon("calendar", 15) }} Date
+        <input name="remind_date" type="date" required value="{{ current.date if current else today }}"></label>
+      <label>{{ icon("clock", 15) }} Time
+        <input name="remind_time" type="time" required value="{{ current.time if current else '' }}"></label>
+    </div>
+    <label class="check">
+      <input type="checkbox" name="repeat_daily" {{ 'checked' if current and current.daily }}>
+      <span>{{ icon("repeat", 16) }} Repeat every day <small>(the date is the first day)</small></span>
+    </label>
+    <label>Dosage note <small>{{ icon("lock", 12) }} encrypted before it is saved</small>
+      <input name="dose_note" required maxlength="100" placeholder="e.g. 1 tablet after breakfast"
+             value="{{ current.note if current else '' }}"></label>
+    <div class="form-buttons">
+      <button>Save reminder</button>
+      <a class="button ghost" href="{{ url_for('dashboard') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

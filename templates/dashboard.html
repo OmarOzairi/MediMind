@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block title %} - My reminders{% endblock %}
+{% block content %}
+<div class="page-head fade-up">
+  <div>
+    <p class="muted">{{ today }}</p>
+    <h1>{{ greeting }}, {{ user.username }}</h1>
+  </div>
+  <a class="button" href="{{ url_for('add_reminder') }}">{{ icon("plus") }} Add reminder</a>
+</div>
+
+<section class="stats">
+  <div class="stat highlight fade-up">
+    <span class="stat-label">{{ icon("bell", 16) }} Next dose</span>
+    {% if next_dose %}
+      <strong class="stat-value">{{ next_dose.time }}</strong>
+      <span class="stat-sub">{{ next_dose.medicine }} &middot; {{ next_day }}</span>
+    {% else %}
+      <strong class="stat-value">&ndash;</strong>
+      <span class="stat-sub">Nothing coming up</span>
+    {% endif %}
+  </div>
+  <div class="stat fade-up">
+    <span class="stat-label">{{ icon("calendar", 16) }} Left today</span>
+    <strong class="stat-value">{{ left_today }}</strong>
+    <span class="stat-sub">{{ 'all done for today!' if left_today == 0 else 'not taken yet' }}</span>
+  </div>
+  <div class="stat fade-up">
+    <span class="stat-label">{{ icon("pill", 16) }} All reminders</span>
+    <strong class="stat-value">{{ total }}</strong>
+    <span class="stat-sub">notes encrypted {{ icon("lock", 13) }}</span>
+  </div>
+</section>
+
+{% if total == 0 %}
+<section class="card empty fade-up">
+  <span class="empty-icon">{{ icon("pill", 34) }}</span>
+  <h2>No reminders yet</h2>
+  <p class="muted">Add your first medicine and the time you take it.</p>
+  <a class="button" href="{{ url_for('add_reminder') }}">{{ icon("plus") }} Add your first reminder</a>
+</section>
+{% else %}
+<form class="search fade-up" method="get" action="{{ url_for('dashboard') }}">
+  {{ icon("search") }}
+  <input name="q" maxlength="40" placeholder="Search your medicines and notes" value="{{ search }}">
+  {% if search %}<a class="clear" href="{{ url_for('dashboard') }}">Clear</a>{% endif %}
+</form>
+{% if search %}
+<p class="muted result-line">{{ shown }} result{{ '' if shown == 1 else 's' }} for &ldquo;{{ search }}&rdquo;</p>
+{% endif %}
+{% endif %}
+
+{% for day in days %}
+<section class="day fade-up">
+  <h2 class="day-label">{{ day.label }}</h2>
+  {% for r in day.reminders %}
+    {% include "reminder_row.html" %}
+  {% endfor %}
+</section>
+{% endfor %}
+
+{% if earlier %}
+<section class="day earlier fade-up">
+  <h2 class="day-label">Earlier</h2>
+  {% for r in earlier %}
+    {% include "reminder_row.html" %}
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

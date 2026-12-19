@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text fade-up">
+    <span class="tag">{{ icon("shield", 14) }} Private by design</span>
+    <h1>Never miss <span class="gradient-text">a dose.</span></h1>
+    <p>Keep your medicines, reminder times and dosage notes in one calm place.
+       Only you can see them, and your notes are encrypted.</p>
+    <div class="buttons">
+      <a class="button big" href="{{ url_for('register') }}">Create an account</a>
+      <a class="button big ghost" href="{{ url_for('login') }}">Log in</a>
+    </div>
+  </div>
+  <div class="preview fade-up" aria-hidden="true">
+    <div class="preview-card one">
+      <span class="time-badge">08:00</span>
+      <div><strong>Vitamin D 1000</strong><small>1 tablet after breakfast</small></div>
+    </div>
+    <div class="preview-card two">
+      <span class="time-badge">14:00</span>
+      <div><strong>Amoxicillin 500</strong><small>1 capsule with water</small></div>
+    </div>
+    <div class="preview-card three">
+      <span class="time-badge">21:30</span>
+      <div><strong>Omega-3 1000</strong><small>with dinner</small></div>
+    </div>
+  </div>
+</section>
+<section class="features">
+  <div class="feature fade-up">
+    <span class="feature-icon">{{ icon("lock", 22) }}</span>
+    <h3>Encrypted notes</h3>
+    <p>Dosage notes are encrypted before they are saved. A stolen database shows nothing.</p>
+  </div>
+  <div class="feature fade-up">
+    <span class="feature-icon">{{ icon("user", 22) }}</span>
+    <h3>Only yours</h3>
+    <p>Every reminder belongs to one person. Nobody else can open, change or delete it.</p>
+  </div>
+  <div class="feature fade-up">
+    <span class="feature-icon">{{ icon("shield", 22) }}</span>
+    <h3>Safe login</h3>
+    <p>Long passwords, slow salted hashes and a limit on guesses keep your account yours.</p>
+  </div>
+</section>
+{% endblock %}

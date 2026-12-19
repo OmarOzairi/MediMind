@@ -1,0 +1,41 @@
+{% from "icons.html" import icon %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediMind{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <header class="bar">
+    <a class="brand" href="{{ url_for('home') }}"><span class="logo">+</span> MediMind</a>
+    <nav>
+      {% if user %}
+        <a class="{{ 'active' if request.endpoint == 'dashboard' }}" href="{{ url_for('dashboard') }}">{{ icon("list") }} My reminders</a>
+        <a class="{{ 'active' if request.endpoint == 'add_reminder' }}" href="{{ url_for('add_reminder') }}">{{ icon("plus") }} Add</a>
+        {% if user.role == 'admin' %}
+        <a class="{{ 'active' if request.endpoint == 'admin_medicines' }}" href="{{ url_for('admin_medicines') }}">{{ icon("shield") }} Admin</a>
+        {% endif %}
+        <a class="who {{ 'active' if request.endpoint == 'change_password' }}" href="{{ url_for('change_password') }}" title="My account: change password"><span class="avatar">{{ user.username[0] | upper }}</span>{{ user.username }}</a>
+        <form class="inline" method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="icon-button" title="Log out" aria-label="Log out">{{ icon("logout") }}</button>
+        </form>
+      {% else %}
+        <a class="{{ 'active' if request.endpoint == 'login' }}" href="{{ url_for('login') }}">Log in</a>
+        <a class="button small" href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+      <button type="button" class="icon-button" id="theme-toggle" title="Dark or light mode" aria-label="Switch dark or light mode">
+        <span class="show-light">{{ icon("moon") }}</span><span class="show-dark">{{ icon("sun") }}</span>
+      </button>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>MediMind &middot; invented data only &middot; UKH Secure Software Development</footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block title %} - Admin{% endblock %}
+{% block content %}
+<section class="card fade-up">
+  <div class="card-head">
+    <span class="head-icon">{{ icon("shield", 22) }}</span>
+    <div><h1>Admin: medicine suggestions</h1>
+      <p class="muted">The list users pick from. Admins never see anyone's reminders or notes.</p></div>
+  </div>
+  {% if error %}<p class="error">{{ icon("alert") }} {{ error }}</p>{% endif %}
+  <form class="add-row" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input name="name" required maxlength="40" placeholder="New medicine, e.g. Vitamin E 400">
+    <button>{{ icon("plus") }} Add</button>
+  </form>
+  <p class="muted">{{ medicines | length }} medicines on the list</p>
+  <div class="chips">
+    {% for m in medicines %}
+      <span class="chip">{{ icon("pill", 14) }} {{ m.name }}
+        <form class="inline" method="post" action="{{ url_for('admin_delete_medicine', medicine_id=m.id) }}"
+              data-confirm="Remove {{ m.name }} from the suggestion list?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="chip-x" title="Delete {{ m.name }}" aria-label="Delete {{ m.name }}">{{ icon("x", 13) }}</button>
+        </form>
+      </span>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

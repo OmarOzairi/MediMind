@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %} - Error {{ code }}{% endblock %}
+{% block content %}
+<section class="card narrow center fade-up">
+  <p class="error-code gradient-text">{{ code }}</p>
+  <h1>Error {{ code }}</h1>
+  <p class="muted">{{ message }}</p>
+  <a class="button" href="/">Return Home</a>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% from "icons.html" import icon %}
+{# one reminder on the dashboard; r is the reminder #}
+<article class="reminder {{ 'taken' if r.taken }}">
+  <form class="inline" method="post" action="{{ url_for('toggle_taken', reminder_id=r.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="tick" title="{{ 'Undo: not taken' if r.taken else 'Mark as taken' }}"
+            aria-label="{{ 'Undo taken' if r.taken else 'Mark as taken' }}">{{ icon("check", 18) }}</button>
+  </form>
+  <span class="time-badge">{{ r.time }}</span>
+  <div class="reminder-text">
+    <strong>{{ icon("pill", 16) }} {{ r.medicine }}</strong>
+    <span class="muted">{{ r.note }}</span>
+    <div class="chip-row">
+      {% if r.daily %}<span class="mini-chip">{{ icon("repeat", 12) }} Every day</span>{% endif %}
+      {% if r.taken %}<span class="mini-chip good">{{ icon("check", 12) }} Taken</span>
+      {% elif r.late %}<span class="mini-chip late">{{ icon("clock", 12) }} Late</span>{% endif %}
+      {% if r.day not in ["Today", "Tomorrow"] %}<span class="mini-chip">{{ icon("calendar", 12) }} {{ r.day }}</span>{% endif %}
+    </div>
+  </div>
+  <div class="actions">
+    <a class="icon-button" href="{{ url_for('edit_reminder', reminder_id=r.id) }}" title="Edit" aria-label="Edit">{{ icon("edit") }}</a>
+    <form class="inline" method="post" action="{{ url_for('delete_reminder', reminder_id=r.id) }}"
+          data-confirm="Delete the {{ r.time }} reminder for {{ r.medicine }}?">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="icon-button danger" title="Delete" aria-label="Delete">{{ icon("trash") }}</button>
+    </form>
+  </div>
+</article>

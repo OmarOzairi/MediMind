@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block title %} - Register{% endblock %}
+{% block content %}
+<section class="card narrow fade-up">
+  <div class="card-head">
+    <span class="head-icon">{{ icon("plus", 22) }}</span>
+    <div><h1>Create an account</h1><p class="muted">It takes ten seconds.</p></div>
+  </div>
+  {% if error %}<p class="error">{{ icon("alert") }} {{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username <small>3-20 small letters, digits or _</small>
+      <input name="username" required maxlength="20" autocomplete="username"></label>
+    <label>Password <small>at least 15 characters: a short sentence is easy to remember</small>
+      <input name="password" type="password" required minlength="15" maxlength="64" autocomplete="new-password"></label>
+    <button class="wide">Register</button>
+  </form>
+  <p class="muted center">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}
