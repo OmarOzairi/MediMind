@@ -1,0 +1,26 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+      - name: Install requirements
+        run: |
+          python3 -m venv venv
+          venv/bin/pip install -r requirements.txt
+      - name: Show that the secret is hidden in logs
+        run: echo "SECRET_KEY is $SECRET_KEY"
+        env:
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+      - name: Run pytest
+        run: venv/bin/python -m pytest -q
+        env:
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+          DATA_KEY: ${{ secrets.DATA_KEY }}
