@@ -4,10 +4,6 @@ A small Flask app where users register, log in and keep track of their own medic
 reminder times and **encrypted** dosage notes that only they can see, while admins manage
 the shared medicine list.
 
-Features: reminders with a date and a time, "repeat every day", mark a dose as taken,
-search, a medicine list to pick from (or type your own), change password, and a dark
-and a light theme.
-
 Secure Software Development + Secure DevOps mini project, UKH, CS-CS Sec 2.
 Omar Mohammed Fawzi & Zheen Maghdid. **Invented data only. Test only on localhost.**
 
@@ -43,12 +39,11 @@ The database is created on the first start, with these accounts:
 | omar     | user  | the `OMAR_PASSWORD` in your `.env`  |
 
 To start again with fresh demo data: stop the app, delete `medimind.db`, start it again.
-A database from an older version gets its new columns added when the app starts.
 
 ## Run the tests
 
 ```powershell
-pytest -q        # 28 passed
+pytest -q        # 20 passed
 ```
 
 ## Routes
@@ -59,14 +54,12 @@ pytest -q        # 28 passed
 | `/register` | Create an account | everyone |
 | `/login` | Log in (max 5 tries a minute) | everyone |
 | `/logout` | Log out (POST) | logged in |
-| `/dashboard` | My reminders only (search with `?q=`) | logged in |
+| `/dashboard` | My reminders only | logged in |
 | `/reminders/add` | Add a reminder | logged in |
 | `/reminders/<id>/edit` | Edit my reminder | owner only |
 | `/reminders/<id>/delete` | Delete my reminder (POST) | owner only |
-| `/reminders/<id>/taken` | Mark my reminder taken, or undo (POST) | owner only |
-| `/account/password` | Change my password (max 5 tries a minute) | logged in |
-| `/admin/medicines` | List and add medicine suggestions | admin only |
-| `/admin/medicines/<id>/delete` | Delete a medicine suggestion (POST) | admin only |
+| `/admin/medicines` | List and add medicines | admin only |
+| `/admin/medicines/<id>/delete` | Delete an unused medicine (POST) | admin only |
 
 ## Security controls
 
@@ -91,3 +84,32 @@ New concepts (each has a switch in `.env`, `1` = ON, `0` = OFF, restart after ch
 
 ### Brute-force demo
 `python attack/brute_force.py`. OFF: it finds sara's password. ON: 429 after 5 tries.
+
+## Docker
+
+```powershell
+docker build -t myapp:v1 .
+docker run -p 5000:5000 --env-file .env myapp:v1      # open http://localhost:5000
+docker run --rm myapp:v1 ls -a                         # no .env inside the image
+```
+
+## Kubernetes (Docker Desktop)
+
+```powershell
+kubectl create secret generic medimind-secrets --from-env-file=.env
+kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+kubectl get pods                                       # 2 Pods, Running
+kubectl port-forward service/medimind 8080:5000        # open http://localhost:8080
+```
+
+In a second terminal, delete the Pods and watch new ones start:
+
+```powershell
+kubectl delete pod -l app=medimind
+kubectl get pods                                       # new names, Running again
+```
+
+Deleting the Pods also stops the port-forward (it was connected to one of them).
+Press Ctrl+C in the first terminal and run the port-forward line again.
+Each Pod has its own SQLite file, so new Pods start with fresh demo data.
