@@ -4,6 +4,10 @@ A small Flask app where users register, log in and keep track of their own medic
 reminder times and **encrypted** dosage notes that only they can see, while admins manage
 the shared medicine list.
 
+Features: reminders with a date and a time, "repeat every day", mark a dose as taken,
+search, a medicine list to pick from (or type your own), change password, and a dark
+and a light theme.
+
 Secure Software Development + Secure DevOps mini project, UKH, CS-CS Sec 2.
 Omar Mohammed Fawzi & Zheen Maghdid. **Invented data only. Test only on localhost.**
 
