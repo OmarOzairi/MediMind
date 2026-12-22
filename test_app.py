@@ -315,3 +315,8 @@ def test_rbac_on_admin_can_manage_medicines(client):
     r = client.post("/admin/medicines", data={"name": "Vitamin E 400", "csrf_token": token})
     assert r.status_code == 302
     assert b"Vitamin E 400" in client.get("/admin/medicines").data
+
+
+# Control 2 demo: this test fails on purpose, so GitHub must block the merge
+def test_fails_on_purpose():
+    assert 1 == 2
