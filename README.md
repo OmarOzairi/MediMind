@@ -59,12 +59,14 @@ pytest -q        # 28 passed
 | `/register` | Create an account | everyone |
 | `/login` | Log in (max 5 tries a minute) | everyone |
 | `/logout` | Log out (POST) | logged in |
-| `/dashboard` | My reminders only | logged in |
+| `/dashboard` | My reminders only (search with `?q=`) | logged in |
 | `/reminders/add` | Add a reminder | logged in |
 | `/reminders/<id>/edit` | Edit my reminder | owner only |
 | `/reminders/<id>/delete` | Delete my reminder (POST) | owner only |
-| `/admin/medicines` | List and add medicines | admin only |
-| `/admin/medicines/<id>/delete` | Delete an unused medicine (POST) | admin only |
+| `/reminders/<id>/taken` | Mark my reminder taken, or undo (POST) | owner only |
+| `/account/password` | Change my password (max 5 tries a minute) | logged in |
+| `/admin/medicines` | List and add medicine suggestions | admin only |
+| `/admin/medicines/<id>/delete` | Delete a medicine suggestion (POST) | admin only |
 
 ## Security controls
 
