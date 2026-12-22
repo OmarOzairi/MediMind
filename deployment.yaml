@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: medimind
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: medimind
+  template:
+    metadata:
+      labels:
+        app: medimind
+    spec:
+      containers:
+        - name: medimind
+          image: myapp:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: medimind-secrets
