@@ -43,6 +43,7 @@ The database is created on the first start, with these accounts:
 | omar     | user  | the `OMAR_PASSWORD` in your `.env`  |
 
 To start again with fresh demo data: stop the app, delete `medimind.db`, start it again.
+A database from an older version gets its new columns added when the app starts.
 
 ## Run the tests
 
