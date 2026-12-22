@@ -4,6 +4,10 @@ A small Flask app where users register, log in and keep track of their own medic
 reminder times and **encrypted** dosage notes that only they can see, while admins manage
 the shared medicine list.
 
+Features: reminders with a date and a time, "repeat every day", mark a dose as taken,
+search, a medicine list to pick from (or type your own), change password, and a dark
+and a light theme.
+
 Secure Software Development + Secure DevOps mini project, UKH, CS-CS Sec 2.
 Omar Mohammed Fawzi & Zheen Maghdid. **Invented data only. Test only on localhost.**
 
@@ -39,6 +43,7 @@ The database is created on the first start, with these accounts:
 | omar     | user  | the `OMAR_PASSWORD` in your `.env`  |
 
 To start again with fresh demo data: stop the app, delete `medimind.db`, start it again.
+A database from an older version gets its new columns added when the app starts.
 
 ## Run the tests
 
@@ -54,12 +59,14 @@ pytest -q        # 28 passed
 | `/register` | Create an account | everyone |
 | `/login` | Log in (max 5 tries a minute) | everyone |
 | `/logout` | Log out (POST) | logged in |
-| `/dashboard` | My reminders only | logged in |
+| `/dashboard` | My reminders only (search with `?q=`) | logged in |
 | `/reminders/add` | Add a reminder | logged in |
 | `/reminders/<id>/edit` | Edit my reminder | owner only |
 | `/reminders/<id>/delete` | Delete my reminder (POST) | owner only |
-| `/admin/medicines` | List and add medicines | admin only |
-| `/admin/medicines/<id>/delete` | Delete an unused medicine (POST) | admin only |
+| `/reminders/<id>/taken` | Mark my reminder taken, or undo (POST) | owner only |
+| `/account/password` | Change my password (max 5 tries a minute) | logged in |
+| `/admin/medicines` | List and add medicine suggestions | admin only |
+| `/admin/medicines/<id>/delete` | Delete a medicine suggestion (POST) | admin only |
 
 ## Security controls
 
