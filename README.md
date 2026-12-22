@@ -43,7 +43,7 @@ To start again with fresh demo data: stop the app, delete `medimind.db`, start i
 ## Run the tests
 
 ```powershell
-pytest -q        # 20 passed
+pytest -q        # 28 passed
 ```
 
 ## Routes
